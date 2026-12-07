@@ -1,0 +1,6 @@
+{
+  "name": "Case Study 3.1 — Precision Irrigation in Agriculture",
+  "description": "Engineering case study and interactive closed-loop simulation exploring how localized edge irrigation reduced vineyard water usage by 30% with zero yield loss over two growing seasons.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

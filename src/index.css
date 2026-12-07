@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #F9FAF8;
+  --color-surface: #FFFFFF;
+  --color-subtle: #F2F4F1;
+  --color-hairline: #E2E6E0;
+  --color-ink: #111827;
+  --color-ink-muted: #4B5563;
+  --color-forest: #14532D;
+  --color-forest-hover: #166534;
+  --color-hydro: #0369A1;
+  --color-amber-stress: #B45309;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes flowPulse {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dripFall {
+  0% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+}
+
+@keyframes rainStreak {
+  0% {
+    transform: translate(0px, -18px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-10px, 68px);
+    opacity: 0;
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-signal-flow {
+  animation: flowPulse 1.3s linear infinite;
+}
+
+.animate-drip {
+  animation: dripFall 0.95s cubic-bezier(0.32, 0, 0.67, 0) infinite;
+}
+
+.animate-rain {
+  animation: rainStreak 0.85s linear infinite;
+}
+
+.animate-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rippleExpand 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-signal-flow,
+  .animate-drip,
+  .animate-rain,
+  .animate-ripple {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
